@@ -1,26 +1,74 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-canvas: #F5F3EE;
+  --color-surface: #ECE9E2;
+  --color-charcoal: #141517;
+  --color-charcoal-elevated: #1D1F23;
+  --color-ink: #1A1C1E;
+  --color-muted: #5C6168;
+  --color-copper: #C86428;
+  --color-copper-dark: #A54F1C;
+  --color-copper-light: #DF8348;
+  --color-hairline: #D5D0C5;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--color-canvas);
+  --color-surface: var(--color-surface);
+  --color-charcoal: var(--color-charcoal);
+  --color-charcoal-elevated: var(--color-charcoal-elevated);
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-muted);
+  --color-copper: var(--color-copper);
+  --color-copper-dark: var(--color-copper-dark);
+  --color-copper-light: var(--color-copper-light);
+  --color-hairline: var(--color-hairline);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+section {
+  scroll-margin-top: 84px;
+}
+
+/* Subtle architectural grid texture for technical sections */
+.bg-industrial-grid {
+  background-image:
+    linear-gradient(to right, rgba(20, 21, 23, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 21, 23, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-industrial-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
